@@ -1,0 +1,48 @@
+name: Publish yacht interfaces
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build yacht interface A
+        run: npm ci && npm run build
+        working-directory: experiment-foodcourt-yacht-main
+      - name: Build yacht interface B
+        run: npm ci && npm run build:all
+        working-directory: tib-experiment-main
+      - name: Assemble Pages
+        run: |
+          mkdir -p site/a site/b
+          cp -R experiment-foodcourt-yacht-main/dist/. site/a/
+          cp -R tib-experiment-main/site/yacht-m3/. site/b/
+          cat > site/index.html <<'HTML'
+          <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interfacce yacht</title></head><body><main><h1>Interfacce yacht</h1><p><a href="./a/">Yacht Aurelia</a></p><p><a href="./b/">Yacht Aurora</a></p></main></body></html>
+          HTML
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

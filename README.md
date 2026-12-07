@@ -1,5 +1,10 @@
 # Interfacce yacht
 
+## Link diretti
+
+- [Yacht Aurelia](https://killedbycss.github.io/experiment-localize/a/)
+- [Yacht Aurora](https://killedbycss.github.io/experiment-localize/b/)
+
 Due prototipi di controllo yacht in italiano:
 
 - `experiment-foodcourt-yacht-main`: Yacht Aurelia, interfaccia responsive per telefono e tablet. La pagina iniziale apre direttamente il pannello dello yacht; gli altri prototipi presenti nel codice non sono raggiungibili dal sito pubblicato.

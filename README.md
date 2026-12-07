@@ -12,7 +12,7 @@ Due prototipi di controllo yacht in italiano:
 
 ## Pubblicazione su GitHub Pages
 
-Il workflow `.github/workflows/pages.yml` assembla entrambe le versioni in un unico sito: `/a/` per Aurelia e `/b/` per Aurora. Dopo aver inviato il repository su GitHub, scegli **GitHub Actions** come origine di Pages nelle impostazioni del repository. Il workflow parte sui push a `main` o manualmente.
+Il workflow `.github/workflows/pages.yml` assembla entrambe le versioni in un unico sito: `/a/` per Aurelia e `/b/` per Aurora. Dopo aver inviato il repository su GitHub, scegli **GitHub Actions** come origine di Pages nelle impostazioni del repository. Il workflow parte sui push a `main` o manualmente. Dopo aver cambiato la sorgente di Pages, avvia nuovamente **Publish yacht interfaces**: la distribuzione precedente può ancora mostrare questo README.
 
 ## Verifica locale
 
